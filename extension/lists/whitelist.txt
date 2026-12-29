@@ -1,0 +1,1 @@
+# One allowed phrase per line.

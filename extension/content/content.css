@@ -1,0 +1,116 @@
+#ac-panel {
+  resize: both; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-width: 200px; min-height: 150px; max-width: 520px; max-height: 92vh;
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2147483646;
+  width: 240px;
+  background: rgba(18, 18, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 12px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #ccc;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  /* 无backdrop-filter: 毛玻璃强制背后内容每变一次重算一次——某直播间AI字幕层在面板正后方高频更新时
+     毛玻璃层瞬断=面板闪透明露出后景(仅该间复现的根因);92%底色本就近乎不透明,视觉零损失 */
+  will-change: transform;
+  transform: translateZ(0);   /* 独立合成层: 页面层重组不再波及面板 */
+}
+#ac-panel .ac-head { display: flex; flex-direction: column; gap: 5px; }
+#ac-panel .ac-head-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }   /* 两行: 主操作/功能开关;窄面板自动折行 */
+#ac-panel .ac-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #666; flex: none;
+}
+#ac-panel .ac-dot.on { background: #5c5; box-shadow: 0 0 6px #5c5; }
+#ac-panel .ac-title { font-weight: 600; color: #eee; flex: 1; }
+#ac-panel .ac-btn {
+  background: #2d6cdf; color: #fff; border: 0; border-radius: 6px;
+  padding: 4px 14px; font-size: 12px; cursor: pointer;
+}
+#ac-panel .ac-btn:hover { background: #3d7cef; }
+#ac-panel .ac-status { color: #888; margin: 6px 0 4px; font-size: 11px; }
+#ac-panel .ac-sinkrow { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+#ac-panel .ac-sinklabel { color: #888; font-size: 10px; flex: none; }
+#ac-panel .ac-sink {
+  flex: 1; max-width: 150px; background: rgba(0,0,0,0.4); color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
+  font-size: 10px; padding: 2px 3px;
+}
+#ac-panel .ac-sub {
+  color: #ffd866; font-size: 12px; min-height: 32px; max-height: 48px;
+  overflow-y: auto; margin-bottom: 4px; padding: 3px 4px;
+  background: rgba(0, 0, 0, 0.35); border-radius: 5px;
+  line-height: 1.45; word-break: break-all;
+}
+#ac-panel .ac-log {
+  flex: 1 1 auto; min-height: 13px; overflow-y: auto;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 4px; padding-top: 4px; font-size: 11px;
+}
+#ac-panel .ac-line { padding: 1px 0; }
+#ac-panel .ac-hit { color: #ff6b6b; font-weight: 600; }
+#ac-panel .ac-sys { color: #7aa2f7; }
+#ac-panel .ac-err { color: #f66; }
+#ac-panel .ac-time { color: #666; font-size: 10px; margin-left: 4px; }
+#ac-panel .ac-draft {
+  color: #ffd866; font-size: 11px; min-height: 15px; max-height: 40px;
+  overflow: hidden; margin-bottom: 2px;
+}
+#ac-panel .ac-div {
+  height: 7px; margin: 2px -6px; flex: none; cursor: ns-resize;
+  background: rgba(255,255,255,0.07); border-radius: 3px; position: relative;
+  touch-action: none;
+}
+#ac-panel .ac-div:hover { background: rgba(255,255,255,0.2); }
+#ac-panel .ac-div::after {
+  content: ""; position: absolute; left: 50%; top: 2.5px; transform: translateX(-50%);
+  width: 28px; height: 2px; border-radius: 1px; background: rgba(255,255,255,0.3);
+}
+/* 独立字幕浮层: 生成字幕样式,原生右下角拉手拉伸(同面板),高度跟内容 */
+#ac-subtitle-float {
+  position: fixed; z-index: 2147483645;
+  width: 520px; height: 84px; min-width: 180px; min-height: 36px;
+  resize: both; overflow: auto;
+  display: none; cursor: move;
+  font: 600 24px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #fff; pointer-events: auto; touch-action: none;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 1px 1px 2px #000, -1px -1px 2px #000, 1px -1px 2px #000, -1px 1px 2px #000;
+}
+#ac-subtitle-float:hover { outline: 1px dashed rgba(255,255,255,0.35); outline-offset: 4px; }
+#ac-panel .ac-mini { padding: 4px 8px; margin-right: 4px; font-size: 11px; background: #3a3f4b; }
+
+/* 🌐翻译行: 原声行内追加的中文译文(青色加粗,与原声视觉分层) */
+#ac-subtitle-float .ac-tr { color: #7fd8ff; font-weight: 600; margin-top: 3px; }
+#ac-subtitle-float .ac-sub-line.ac-tr { line-height: 1.5; }
+#ac-panel .ac-mini.ac-on { background: #2d6cdf; }
+/* 字幕浮层宽度拉手(悬停可见) */
+#ac-subtitle-float .ac-float-grip {
+  position: absolute; right: -14px; bottom: -12px; width: 18px; height: 18px;
+  cursor: nwse-resize; opacity: 0; touch-action: none;
+}
+#ac-subtitle-float .ac-float-grip::after {
+  content: ""; position: absolute; right: 2px; bottom: 2px;
+  width: 10px; height: 10px; border-right: 2px solid rgba(255,255,255,0.6);
+  border-bottom: 2px solid rgba(255,255,255,0.6);
+}
+#ac-subtitle-float:hover .ac-float-grip { opacity: 1; }
+#ac-subtitle-float .ac-sub-line { transition: opacity 0.7s ease; }
+
+#ac-subtitle-float .ac-live { opacity: 0.72; }
+/* 行级对齐: 全部左对齐从框最左开始; 短句(ac-grow)拼接时前字也不动(旧padding-left:20%是居中时代遗留,会让短句不从最左开始) */
+#ac-subtitle-float .ac-sub-line { text-align: left; }
+#ac-subtitle-float .ac-sub-line.ac-grow { text-align: left; padding-left: 0; padding-right: 4%; }
+
+/* Keep the original floating controls readable on narrow video pages. */
+#ac-panel {width:min(390px,calc(100vw - 60px)); box-sizing:border-box}
+#ac-panel .ac-sink {min-width:0}
+#ac-words-ov {font-family:"Segoe UI","Microsoft YaHei",sans-serif; max-width:calc(100vw - 52px)}
+#ac-wm-head {flex-wrap:wrap}
+#ac-wm-head b {white-space:nowrap}
+#ac-wm-head input {min-width:50px}
+#ac-wm-head button {background:#303b50;color:#e0edff;border:1px solid #43536e;border-radius:5px;cursor:pointer;padding:4px 6px}
+#ac-wm-list span {overflow-wrap:anywhere}

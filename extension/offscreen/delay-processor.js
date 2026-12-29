@@ -32,6 +32,7 @@ class DelayProcessor extends AudioWorkletProcessor {
     for (let i = 0; i < inL.length; i++) {
       this.bufL[this.write % this.cap] = inL[i];
       this.bufR[this.write % this.cap] = inR[i];
+      // Read after each write so delays need not be multiples of a render quantum.
       this.write++;
       if (this.write - this.read > this.delay) {
         let l = this.bufL[this.read % this.cap];
@@ -54,4 +55,4 @@ class DelayProcessor extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('live-delay', DelayProcessor);
+registerProcessor('ac3-delay', DelayProcessor);

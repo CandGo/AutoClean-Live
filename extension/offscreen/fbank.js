@@ -1,4 +1,8 @@
-//   - mel矩阵: slaney尺度+slaney归一化(mel-bank.js, 80x257)
+// fbank.js — 80维fbank特征(与kaldi-native-fbank/sherpa位级一致版)
+//
+// 验证链: 本实现 ≡ knf-python(官方) ≡ sherpa-onnx流 (mean diff 0.000000)
+// 关键规格(2026-10-30对拍定案):
+//   - mel矩阵: slaney尺度+slaney归一化(mel-bank.js, 80x257) — 经典kaldi公式是错的!
 //   - 帧: 25ms窗/10ms步进, snip_edges=false → 帧t起始于样本 t*160-120(中心对齐)
 //   - 每帧: 去均值 → kaldi式预加重0.97(帧内, y[0]=(1-c)x[0]) → povey窗^0.85 → 功率谱(不除N) → mel → log(下限FLT_EPSILON)
 const SR = 16000;

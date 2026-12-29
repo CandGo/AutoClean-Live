@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>AC4 Hub(纯插件引擎)</title></head>
+<body>
+<!-- 引擎舱无交互UI,这行状态仅供人眼确认它活着 -->
+<pre id="st" style="font:12px Consolas; color:#6c6; padding:8px">AC4 引擎舱 · 待命</pre>
+<!-- 普通标签页不是worker: importScripts不可用,按序script载入;SV+VAD在sv-worker.js(独立ort运行时) -->
+<script src="mel-bank.js"></script>
+<script src="fbank.js"></script>
+<script src="asr.js"></script>
+<script src="migrate.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

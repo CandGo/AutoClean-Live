@@ -1,0 +1,157 @@
+{
+  "models/model_mt_en/config.json": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 1503,
+    "sha256": "4727d1229a04f95bf6f39abf949d8080615433d99d6ebd85f81c09edd247d5fa",
+    "url": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/config.json"
+  },
+  "models/model_mt_en/mt.json": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 121,
+    "sha256": "3d1e36d7e4e631442414a91467399cd0ca013950b4a5e36517a489b744b5d78e",
+    "json": {
+      "enc": "onnx/encoder_model_int8.onnx",
+      "first": "onnx/decoder_first_int8.onnx",
+      "cont": "onnx/decoder_merged_int8.onnx"
+    }
+  },
+  "models/model_mt_en/onnx/decoder_first_int8.onnx": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 59842102,
+    "sha256": "2c66a3981099b40edbb3a0d65e015d05964d42fecb9780f8422776eff5939112",
+    "url": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/onnx/decoder_model_quantized.onnx"
+  },
+  "models/model_mt_en/onnx/decoder_merged_int8.onnx": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 60212804,
+    "sha256": "023be4f841f4c47cd65fffcbaa81c0d99d7f7e0138f7ba0e03fa220a4e688aff",
+    "url": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/onnx/decoder_model_merged_quantized.onnx"
+  },
+  "models/model_mt_en/onnx/encoder_model_int8.onnx": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 52899742,
+    "sha256": "d3b7912bf6a9bd27e4c074c2df91d4ff3d5b4bc5f7f6c8d7cc9c805c98fbafee",
+    "url": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/onnx/encoder_model_quantized.onnx"
+  },
+  "models/model_mt_en/spm_src.json": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 1135743,
+    "sha256": "5abac672b3abb34ec2b6aead24d26be2a0c1d57cbabd039067b178c13c3683fa",
+    "spm": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/source.spm",
+    "source_sha256": "5775ddc9e3ff2fae91554da56468ad35ff56edaba870fea74447bc7234bfdaa8"
+  },
+  "models/model_mt_en/vocab.json": {
+    "groups": [
+      "mt-en"
+    ],
+    "size": 1747795,
+    "sha256": "22c957348eed495ee925afc40a36da3e387c8a34a734c8486967c2dca271613e",
+    "url": "https://huggingface.co/Xenova/opus-mt-en-zh/resolve/046f55aec303cdee3e0318604406d4df20f1e8ea/vocab.json"
+  },
+  "models/model_mt_ja/config.json": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 1640,
+    "sha256": "84bd79faf353cf3233c42ed718f41060afe1ad5e2087488724c023577b7b6b31"
+  },
+  "models/model_mt_ja/mt.json": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 117,
+    "sha256": "bd78b5e1e8cf1141ca4e8787fc878ffd774f9da0f8d850bb41163ddc3905e7af"
+  },
+  "models/model_mt_ja/onnx/decoder_first_int8.onnx": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 92971625,
+    "sha256": "6c6d094c5a8a4aa5bfa4cc18279cc6bd6c014474e960399ab98c0b4b678ec694"
+  },
+  "models/model_mt_ja/onnx/decoder_wp_int8.onnx": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 89721484,
+    "sha256": "3308bb34c7134199e32a2efc33961a805bbcd481ab2cec7ac3f9b2ae81b7a0d0"
+  },
+  "models/model_mt_ja/onnx/encoder_model_int8.onnx": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 52746362,
+    "sha256": "f017728fadeaab3c89677a24aa0b856f449c5b69a1e694348eb9e110942ad6f9"
+  },
+  "models/model_mt_ja/spm_src.json": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 1518430,
+    "sha256": "9e4d22b35a1420237847da9d651f0d9f1d567d9305edb402d0dabee02dc902bd"
+  },
+  "models/model_mt_ja/vocab.json": {
+    "groups": [
+      "mt-ja"
+    ],
+    "size": 1871214,
+    "sha256": "475501ee1f35876ec50894ef34ef88e949cc92c688da24ccb26abcc3281c0256"
+  },
+  "models/para-tokens.txt": {
+    "groups": [
+      "paraformer",
+      "seaco"
+    ],
+    "size": 75756,
+    "sha256": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14/resolve/def027084691107096b5ebba69785756d63de6c5/tokens.txt"
+  },
+  "models/paraformer.int8.onnx": {
+    "groups": [
+      "paraformer"
+    ],
+    "size": 243371218,
+    "sha256": "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14/resolve/def027084691107096b5ebba69785756d63de6c5/model.int8.onnx"
+  },
+  "models/punct-tokens.json": {
+    "groups": [
+      "punct"
+    ],
+    "size": 4207480,
+    "sha256": "c960ab87bccea4aa15cf49a59f71973c2c330b46668048cd8da253749ec71ee3"
+  },
+  "models/punct.int8.onnx": {
+    "groups": [
+      "punct"
+    ],
+    "size": 75519266,
+    "sha256": "cae57680ad57f5276be14563793e266630ca231cc26d03e399ef4d44e6a0353b"
+  },
+  "models/seaco-eb.int8.onnx": {
+    "groups": [
+      "seaco"
+    ],
+    "size": 34028133,
+    "sha256": "967e4f4f82706df80efb72a3b9f9ecc6e5d4e46ddb11eaf6837ae17ec4e04b06"
+  },
+  "models/seaco.int8.onnx": {
+    "groups": [
+      "seaco"
+    ],
+    "size": 345139149,
+    "sha256": "95cf504b7c3ac4cdae92a6e4bf120e6235c71f5a4cfceee2f3d8bd895cd47b3f"
+  }
+}

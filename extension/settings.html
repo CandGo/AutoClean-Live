@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>直播消音 · AutoClean Live</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;background:#131721;color:#e0e5ef;max-width:660px;margin:5vh auto;padding:20px}
+h2{font-size:18px;margin-top:32px}p{color:#b7c4da}input,textarea,button{background:#22293b;color:inherit;padding:10px 14px;border:1px solid #44516a;border-radius:6px;font:inherit}input,textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px}button{cursor:pointer}button.primary{background:#245cc7}output{display:block;color:#80e9ca;margin-top:18px}
+</style>
+<h1>直播消音 · AutoClean Live</h1>
+<h2><label for="allow">放行短语 · Exceptions</label></h2>
+<p>每行一个，按完整短语放行。流式识别可能早于短语结束时命中。<br>One phrase per line. Streaming matches may arrive before a phrase is complete.</p>
+<textarea id="allow" rows="4" spellcheck="false" maxlength="6000"></textarea>
+<button class="primary" id="save">保存短语 · Save phrases</button>
+<h2>可选云服务 · Optional DeepSeek access</h2>
+<p>默认关闭。不需要云服务时请留空。开启后，润色、Seaco 热词学习及云端翻译可发送未打码的识别文本、上下文和热词，可能产生费用。密钥仅保留在浏览器会话中。</p>
+<p>Off by default. Cloud polishing, Seaco vocabulary learning and translation can send unmasked text, context and vocabulary to DeepSeek. Charges may apply. The key lasts only for this browser session.</p>
+<label for="key">DeepSeek API Key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+<button id="enable">授权本次会话 · Enable for session</button> <button id="remove">清除并撤销 · Revoke</button>
+<output role="status" id="status"></output><script src="settings.js"></script></html>

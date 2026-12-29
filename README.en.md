@@ -2,76 +2,82 @@
 
 [简体中文](README.md) · **English** · [Privacy and permissions](PRIVACY.md) · [Third-party notices](THIRD_PARTY.md)
 
-Replace selected words with a beep and see live captions while watching a stream or video in Chrome. Chinese and English speech recognition runs on your computer. No API key, cloud account or background server is required.
+Replace selected words with a beep and see live captions while watching a stream or video in Chrome. **v4.3.5** uses the original Chinese floating controls and keyword manager on the video page rather than the 1.x toolbar popup. Recognition and filtering run locally by default. No API key or background server is required.
 
-> **This changes local playback only.** It does not filter a broadcast, microphone input or what other viewers hear. Speech recognition can miss words or flag innocent phrases. Do not rely on it as your only moderation tool.
+> This changes your playback only, not a broadcast, microphone input or what other viewers hear. Recognition can miss words or flag innocent phrases. **Translation mode suspends beeps.**
 
 ## Demo
 
-The speaker says `不用看我也知道` (“I know even without looking”). With `不用看` (“without looking”) set as the keyword, a beep replaces the first three syllables and dots hide the corresponding characters.
+The speaker says `不用看我也知道` (“I know even without looking”). With `不用看` (“without looking”) enabled, the extension beeps over those syllables and masks the first three characters.
 
-| Captions only | Beep + Mask captions |
+| Keyword disabled | Keyword enabled |
 | :---: | :---: |
-| ![Original caption: 不用看我也知道, no hits](docs/images/captions.jpg) | ![Masked caption: ···我也知道, one hit and no late detections](docs/images/masked.jpg) |
+| ![Original caption: 不用看我也知道](docs/images/captions.jpg) | ![Masked caption and the matching keyword in the floating panel](docs/images/masked.jpg) |
 | `不用看我也知道` | `···我也知道` |
 
-Both screenshots use the same local recording replayed offline. The extension generated the captions and hit counts. The footage was cropped and blurred for privacy.
+These screenshots use audio and a cropped, blurred frame from the same local recording in an isolated browser. The extension generated the captions and match log.
 
-## Quick start
+## Keyword manager
 
-You need desktop Chrome 116+, Python 3.9+ for one-time setup and about 250 MB of disk space. No pip packages or Node.js installation are required to use the extension.
+Click **📝词** on the floating panel. Type a keyword and press Enter to add it. Click a word to rename it, click a category to filter, or check a box to toggle a single word or a whole group. Edits are saved locally and apply to subsequent speech without stopping the stream.
 
-1. [Download the source ZIP](https://github.com/CandGo/AutoClean-Live/archive/refs/heads/main.zip) and extract it, or clone this repository. Open a terminal in the folder containing `setup.py`.
-2. Download and verify seven files, about 210 MB in total. On Windows, replace `python3` with `py`.
+![Keyword manager on the left, live controls and match log on the right](docs/images/keywords.jpg)
+
+- **📥包 (Import):** Choose local UTF-8 TXT files, one keyword per line. Use `# ===== Shopping =====` for category headings. Duplicates, comments, groups marked ⚠ and entries outside 2–80 UTF-16 code units are skipped. Limit: 500 KB per file and 4,000 total entries after import.
+- **🔑 → Exceptions:** Allow a longer phrase containing a keyword. A partial streaming match may trigger a beep before the exception is complete.
+- The only examples included are `测试词` and `example`. No personal or platform lists are bundled. `extension/lists/hotwords.txt` contains recognition hints, not blocked words.
+
+## Install or upgrade from 1.x
+
+You need desktop Chrome 116+ and Python 3.9+ for setup. The default installation uses the Python standard library, downloads about 450 MB and needs roughly 1 GB of free space. Python is not used during playback.
+
+1. [Download the ZIP](https://github.com/CandGo/AutoClean-Live/archive/refs/heads/main.zip) and extract it, or clone this repository. Open a terminal in the folder containing `setup.py`. To upgrade, stop the old version and keep the same extension path and Chrome profile. **Do not uninstall first.**
+2. Run the following commands. On Windows, replace `python3` with `py`. Setup contacts Hugging Face, GitHub and jsDelivr. Verified files are skipped on subsequent runs.
 
    ```sh
    python3 setup.py --download
    python3 setup.py --check
    ```
 
-3. Look for seven `OK` lines. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select **`extension/`**, not the repository root. Keep that folder in place.
-4. On an ordinary web page, play audio or video you have permission to use. Click the extension icon, enter one keyword per line and click **Start**. Try the default 1.2-second delay first. Leave the pinned engine tab open while listening.
-5. Click **Words** on the overlay to manage keywords during playback. Click **Stop** on the overlay or in the toolbar popup before changing other settings. Closing the engine tab also stops processing. Only one tab is processed at a time.
+3. Look for ten `OK` lines. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select **`extension/`**. For an in-place upgrade, click **Reload** and refresh the video page. The first engine launch migrates 1.x keywords, disabled entries and exceptions if the extension ID is unchanged.
+4. Play media you have permission to use on an ordinary website, then click the toolbar icon. Leave the pinned **AC4 Hub** tab open. Click **停止** to stop. Close the hub to unload models. Use one tab at a time.
 
-## Keyword manager
+## Floating controls
 
-Click **Manage** in the popup or **Words** on the playback overlay. The manager opens in a separate tab. Changes are saved locally and apply to new speech without restarting playback.
-
-![Keyword manager with sample categories, search, edit and batch controls](docs/images/keywords.png)
-
-- **Individual keywords:** Add, rename, move or delete a keyword. Uncheck it to disable it without losing its category. The popup lists only enabled keywords.
-- **Batch changes:** Filter by category, search term or status. The checkbox above the list toggles only those results. **Clear all** removes every keyword, including hidden and disabled entries.
-- **Import:** Paste one keyword per line or choose a local UTF-8 `.txt` file (up to 500 KB). Use `# ===== Shopping =====` for category headings. Other `#` comments, categories marked ⚠, duplicates and oversized entries are skipped. Limits: 80 UTF-16 code units per keyword and 4,000 keywords in total. The screenshot shows examples, not bundled platform lists.
-
-### Demo settings
-
-Enter `不用看` under **Keywords**, set **Delay** to **1.2 seconds**, enable **Beep** and **Mask captions**, then click **Start**. For an English clip, try `example` with the phrase “Here is an example.” Masking applies to whole recognition tokens, so spacing can vary.
-
-<img src="docs/images/settings.png" width="340" alt="AutoClean Live popup with the keyword 不用看, a 1.2-second delay, Beep and Mask captions enabled">
-
-### Settings reference
-
-| Setting | Behavior |
+| Control | Behavior |
 | --- | --- |
-| Keywords / Exceptions | One entry per line, case-insensitive substring matching. The only defaults are `测试词` and `example`. To allow `testing` while filtering `test`, put `testing` in Exceptions. Lookahead is brief; late continuations may still trigger a beep. |
-| Delay | Choose 0.8, 1.2, 1.6, 2.0 or 3.0 seconds. Shorter delays leave less time for recognition. **Late** counts beep windows estimated to have already started playing when detected. |
-| Beep / Mask captions | Independent switches. Turn off beeps for captions only. Playback is still buffered. Disable all keywords to turn off matching. |
-| Delay video (beta) | Off by default. Attempts to delay the main video to match the audio. Uses extra memory and may not work with cross-origin players, protected content, fullscreen or background tabs. |
+| 字幕 (Captions) | Switch between the panel and floating captions. Drag to reposition. Set separate sizes and colors for the original and translation. |
+| 脱敏 / 哔 (Mask / Beep) | Toggle caption masking and audio replacement separately. Playback stays buffered. The panel log can still show matched words. |
+| 延迟/同步 (Delay) | Choose 0.6, 0.8, 1.0, 1.2, 1.5, 2.0 or 3.0 seconds. Start at 1.2. The experimental 0.6 setting predicts prefixes and can cause false positives. Changes briefly restart playback processing. |
+| 画音微调 (Video offset) | Adjust video by ±100 ms. Double-click the value to reset. Cross-origin, protected, fullscreen or background players may not support video buffering. |
+| 字幕引擎 (Engine) | Zipformer handles streaming matches. At 2 seconds or more, SenseVoice finalizes captions. Paraformer and Seaco are optional. |
+| 🌐译 (Translation) | Suspends beeps, selects SenseVoice and uses at least 2 seconds of delay. Enable floating captions for bilingual text. Local English/Japanese to Chinese requires additional models. |
+| 🔑 / ✨润色 (Settings / Polish) | Open extension settings to opt into cloud services. Unmasked text may be sent and charges may apply. See [Privacy](PRIVACY.md). |
+| ⏺样 (Sample) | After confirmation, captures up to ten minutes of **unfiltered** tab audio and captions. Click again or stop normally to download WAV and JSON. Keep recordings private. |
 
-## Troubleshooting
+## Optional models
 
-- **Interrupted download?** Repeat `--download`. Verified files are skipped. Setup needs access to Hugging Face and jsDelivr. For an offline installation, copy `extension/models/` and `extension/vendor/` from a prepared machine and run `python3 setup.py --check`, or run `python3 setup.py --from-dir X` where `X` contains both subfolders.
-- **No sound or captions?** Stop, unmute the player, check its volume and verify the assets. Refresh the HTTP(S) page and start again from the toolbar. Chrome internal pages and other restricted pages such as the extension store are unsupported. Reload the extension after updating its files.
-- **Black video or poor sync?** Stop and toggle **Delay video**. Leave it off for incompatible players; the original picture will lead the delayed sound. Close other CPU-heavy tabs. Processing stops if the recognition backlog exceeds roughly five seconds and unfiltered audio may resume.
-
-## Architecture and testing
-
-`tabCapture` feeds two audio graphs. One produces 16 kHz mono features for a streaming Zipformer transducer. The other buffers stereo playback in an AudioWorklet and substitutes a 1 kHz beep at matched timestamps. Captions and the optional video buffer follow the selected delay. This version excludes cloud text processing, translation, recording export and broadcast tools.
+The default package uses Zipformer, SenseVoice, Silero VAD and ONNX Runtime Web. The following additions are optional:
 
 ```sh
-node --test tests/core.test.cjs
+# Paraformer without the optional punctuation model
+python3 setup.py --download --with-models paraformer
+# English to Chinese: SentencePiece converts the tokenizer during setup
+python3 -m pip install sentencepiece
+python3 setup.py --download --with-models mt-en
 ```
 
-The tests require Node.js 20+ but no model downloads. They cover phrase matching, exceptions, feature extraction, stereo timing at two sample rates, beeps and permissions. Isolated Chromium tests used synthetic media and a local recording in place of live tab capture. Toolbar authorization on a real site and speech accuracy still need manual verification. Please keep private recordings and credentials out of bug reports.
+Bring your own compatible local files for Seaco (`seaco`), punctuation (`punct`) and Japanese to Chinese (`mt-ja`). Directory `X` should contain `models/` and `vendor/` directly. See the [base](assets.json) and [optional](optional-assets.json) manifests for filenames, sizes and SHA-256 digests. Select only groups you have. All resources together take about 1.57 GB.
 
-[MIT](LICENSE) © CandGo. Models and runtimes have [separate licenses](THIRD_PARTY.md).
+```sh
+python3 setup.py --from-dir X --with-models seaco punct mt-ja
+python3 setup.py --check --with-models seaco punct mt-ja
+```
+
+Reload the extension after installation. If an engine is unavailable, switch back to SenseVoice. For missing audio, unmute the player, verify assets, refresh the page and restart from the toolbar. Chrome internal pages and extension stores are not supported.
+
+## Testing
+
+`node --test tests/core.test.cjs` (Node.js 20+, no models required) covers matches, exceptions, migration, audio features, stereo beep timing and permissions. The offline demo substitutes local media for tab capture. Real-site authorization, timing and recognition quality vary. Keep private recordings and credentials out of bug reports.
+
+[MIT](LICENSE) © CandGo. Third-party assets have [separate licenses](THIRD_PARTY.md).

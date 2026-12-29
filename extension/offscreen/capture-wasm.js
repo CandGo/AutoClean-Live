@@ -1,3 +1,5 @@
+// capture-wasm.js — 零输出采集器(ViiTor技巧: numberOfOutputs:0 = sink节点,
+// Chrome保证输入持续流入,不依赖destination,autoplay政策免疫)
 // 运行在16kHz context里(Chrome自动重采样),主线程拿到的直接是16k PCM,免重采样
 class WasmCaptureProcessor extends AudioWorkletProcessor {
   constructor() {

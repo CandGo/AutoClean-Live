@@ -1,15 +1,33 @@
 {
   "manifest_version": 3,
-  "name": "AutoClean Live · 直播消音",
-  "version": "1.1.0",
-  "options_page": "keywords.html",
+  "version": "4.3.5",
   "minimum_chrome_version": "116",
-  "description": "On-device live captions and keyword beeps for the current tab. 本地实时字幕与关键词消音。",
-  "permissions": ["activeTab", "tabCapture", "scripting", "storage"],
-  "action": {"default_popup": "popup.html", "default_title": "AutoClean Live"},
-  "cross_origin_opener_policy": {"value": "same-origin"},
-  "cross_origin_embedder_policy": {"value": "require-corp"},
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "直播消音·纯插件(点击开/关)"
+  },
+  "name": "直播消音 · AutoClean Live",
+  "description": "本地直播消音、字幕和双语翻译 · Local keyword beeps and live captions. Optional cloud features.",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "options_page": "settings.html",
+  "optional_host_permissions": [
+    "https://api.deepseek.com/*"
+  ],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://api.deepseek.com; object-src 'none'; base-uri 'none'"
   }
 }

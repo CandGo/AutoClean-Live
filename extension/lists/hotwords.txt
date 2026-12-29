@@ -1,0 +1,1 @@
+# Recognition hints, not blocked words.
