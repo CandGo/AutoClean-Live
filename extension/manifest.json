@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AutoClean Live · 直播消音",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "On-device live captions and keyword beeps for the current tab. 本地实时字幕与关键词消音。",
+  "permissions": ["activeTab", "tabCapture", "scripting", "storage"],
+  "action": {"default_popup": "popup.html", "default_title": "AutoClean Live"},
+  "cross_origin_opener_policy": {"value": "same-origin"},
+  "cross_origin_embedder_policy": {"value": "require-corp"},
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

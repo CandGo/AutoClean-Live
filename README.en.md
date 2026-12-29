@@ -1,0 +1,52 @@
+# AutoClean Live
+
+[简体中文](README.md) · **English** · [Privacy and permissions](PRIVACY.md) · [Third-party notices](THIRD_PARTY.md)
+
+Replace selected words with a beep and see live captions while watching a stream or video in Chrome. Chinese and English speech recognition runs on your computer. No API key, cloud account or background server is required.
+
+> **This changes local playback only.** It does not filter a broadcast, microphone input or what other viewers hear. Speech recognition can miss words or flag innocent phrases. Do not rely on it as your only moderation tool.
+
+## Quick start
+
+You need desktop Chrome 116+, Python 3.9+ for one-time setup and about 250 MB of disk space. No pip packages or Node.js installation are required to use the extension.
+
+1. [Download the source ZIP](https://github.com/CandGo/AutoClean-Live/archive/refs/heads/main.zip) and extract it, or clone this repository. Open a terminal in the folder containing `setup.py`.
+2. Download and verify seven files, about 210 MB in total. On Windows, replace `python3` with `py`.
+
+   ```sh
+   python3 setup.py --download
+   python3 setup.py --check
+   ```
+
+3. Look for seven `OK` lines. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select **`extension/`**, not the repository root. Keep that folder in place.
+4. On an ordinary web page, play audio or video you have permission to use. Click the extension icon, enter one keyword per line and click **Start**. Try the default 1.2-second delay first. Leave the pinned engine tab open while listening.
+5. Click **Stop** in the page overlay or the toolbar popup before changing settings. Closing the engine tab also stops processing. Only one tab is processed at a time.
+
+### Try it
+
+Enter `example` as a keyword and enable **Beep** and **Mask captions**. If the speaker says “Here is an example” and recognition finishes in time, you should hear a beep over “example” and see dots in place of that word. Masking applies to entire recognition tokens, so the exact spacing can vary.
+
+| Setting | Behavior |
+| --- | --- |
+| Keywords / Exceptions | One entry per line, case-insensitive substring matching. The only defaults are `测试词` and `example`. To allow `testing` while filtering `test`, put `testing` in Exceptions. Lookahead is brief; late continuations may still trigger a beep. |
+| Delay | Choose 0.8, 1.2, 1.6, 2.0 or 3.0 seconds. Shorter delays leave less time for recognition. **Late** counts beep windows estimated to have already started playing when detected. |
+| Beep / Mask captions | Independent switches. Turn off beeps for captions only. Playback is still buffered. Clear the keyword list to disable matching. |
+| Delay video (beta) | Off by default. Attempts to delay the main video to match the audio. Uses extra memory and may not work with cross-origin players, protected content, fullscreen or background tabs. |
+
+## Troubleshooting
+
+- **Interrupted download?** Repeat `--download`. Verified files are skipped. Setup needs access to Hugging Face and jsDelivr. For an offline installation, copy `extension/models/` and `extension/vendor/` from a prepared machine and run `python3 setup.py --check`, or run `python3 setup.py --from-dir X` where `X` contains both subfolders.
+- **No sound or captions?** Stop, unmute the player, check its volume and verify the assets. Refresh the HTTP(S) page and start again from the toolbar. Chrome internal pages and other restricted pages such as the extension store are unsupported. Reload the extension after updating its files.
+- **Black video or poor sync?** Stop and toggle **Delay video**. Leave it off for incompatible players; the original picture will lead the delayed sound. Close other CPU-heavy tabs. Processing stops if the recognition backlog exceeds roughly five seconds and unfiltered audio may resume.
+
+## Architecture and testing
+
+`tabCapture` feeds two audio graphs. One produces 16 kHz mono features for a streaming Zipformer transducer. The other buffers stereo playback in an AudioWorklet and substitutes a 1 kHz beep at matched timestamps. Captions and the optional video buffer follow the selected delay. This version excludes cloud text processing, translation, recording export and broadcast tools.
+
+```sh
+node --test tests/core.test.cjs
+```
+
+The tests require Node.js 20+ but no model downloads. They cover phrase matching, exceptions, feature extraction, stereo timing at two sample rates, beeps and permissions. Isolated Chromium testing used synthetic media in place of real capture. Toolbar authorization on a real site and speech accuracy still need manual verification. Please keep private recordings and credentials out of bug reports.
+
+[MIT](LICENSE) © CandGo. Models and runtimes have [separate licenses](THIRD_PARTY.md).
