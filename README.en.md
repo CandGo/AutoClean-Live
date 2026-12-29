@@ -6,6 +6,17 @@ Replace selected words with a beep and see live captions while watching a stream
 
 > **This changes local playback only.** It does not filter a broadcast, microphone input or what other viewers hear. Speech recognition can miss words or flag innocent phrases. Do not rely on it as your only moderation tool.
 
+## Demo
+
+The speaker says `不用看我也知道` (“I know even without looking”). With `不用看` (“without looking”) set as the keyword, a beep replaces the first three syllables and dots hide the corresponding characters.
+
+| Captions only | Beep + Mask captions |
+| :---: | :---: |
+| ![Original caption: 不用看我也知道, no hits](docs/images/captions.jpg) | ![Masked caption: ···我也知道, one hit and no late detections](docs/images/masked.jpg) |
+| `不用看我也知道` | `···我也知道` |
+
+Both screenshots use the same local recording replayed offline. The extension generated the captions and hit counts. The footage was cropped and blurred for privacy.
+
 ## Quick start
 
 You need desktop Chrome 116+, Python 3.9+ for one-time setup and about 250 MB of disk space. No pip packages or Node.js installation are required to use the extension.
@@ -22,9 +33,13 @@ You need desktop Chrome 116+, Python 3.9+ for one-time setup and about 250 MB of
 4. On an ordinary web page, play audio or video you have permission to use. Click the extension icon, enter one keyword per line and click **Start**. Try the default 1.2-second delay first. Leave the pinned engine tab open while listening.
 5. Click **Stop** in the page overlay or the toolbar popup before changing settings. Closing the engine tab also stops processing. Only one tab is processed at a time.
 
-### Try it
+### Demo settings
 
-Enter `example` as a keyword and enable **Beep** and **Mask captions**. If the speaker says “Here is an example” and recognition finishes in time, you should hear a beep over “example” and see dots in place of that word. Masking applies to entire recognition tokens, so the exact spacing can vary.
+Enter `不用看` under **Keywords**, set **Delay** to **1.2 seconds**, enable **Beep** and **Mask captions**, then click **Start**. For an English clip, try `example` with the phrase “Here is an example.” Masking applies to whole recognition tokens, so spacing can vary.
+
+<img src="docs/images/settings.png" width="340" alt="AutoClean Live popup with the keyword 不用看, a 1.2-second delay, Beep and Mask captions enabled">
+
+### Settings reference
 
 | Setting | Behavior |
 | --- | --- |
@@ -47,6 +62,6 @@ Enter `example` as a keyword and enable **Beep** and **Mask captions**. If the s
 node --test tests/core.test.cjs
 ```
 
-The tests require Node.js 20+ but no model downloads. They cover phrase matching, exceptions, feature extraction, stereo timing at two sample rates, beeps and permissions. Isolated Chromium testing used synthetic media in place of real capture. Toolbar authorization on a real site and speech accuracy still need manual verification. Please keep private recordings and credentials out of bug reports.
+The tests require Node.js 20+ but no model downloads. They cover phrase matching, exceptions, feature extraction, stereo timing at two sample rates, beeps and permissions. Isolated Chromium tests used synthetic media and a local recording in place of live tab capture. Toolbar authorization on a real site and speech accuracy still need manual verification. Please keep private recordings and credentials out of bug reports.
 
 [MIT](LICENSE) © CandGo. Models and runtimes have [separate licenses](THIRD_PARTY.md).
