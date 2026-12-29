@@ -31,7 +31,17 @@ You need desktop Chrome 116+, Python 3.9+ for one-time setup and about 250 MB of
 
 3. Look for seven `OK` lines. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select **`extension/`**, not the repository root. Keep that folder in place.
 4. On an ordinary web page, play audio or video you have permission to use. Click the extension icon, enter one keyword per line and click **Start**. Try the default 1.2-second delay first. Leave the pinned engine tab open while listening.
-5. Click **Stop** in the page overlay or the toolbar popup before changing settings. Closing the engine tab also stops processing. Only one tab is processed at a time.
+5. Click **Words** on the overlay to manage keywords during playback. Click **Stop** on the overlay or in the toolbar popup before changing other settings. Closing the engine tab also stops processing. Only one tab is processed at a time.
+
+## Keyword manager
+
+Click **Manage** in the popup or **Words** on the playback overlay. The manager opens in a separate tab. Changes are saved locally and apply to new speech without restarting playback.
+
+![Keyword manager with sample categories, search, edit and batch controls](docs/images/keywords.png)
+
+- **Individual keywords:** Add, rename, move or delete a keyword. Uncheck it to disable it without losing its category. The popup lists only enabled keywords.
+- **Batch changes:** Filter by category, search term or status. The checkbox above the list toggles only those results. **Clear all** removes every keyword, including hidden and disabled entries.
+- **Import:** Paste one keyword per line or choose a local UTF-8 `.txt` file (up to 500 KB). Use `# ===== Shopping =====` for category headings. Other `#` comments, categories marked ⚠, duplicates and oversized entries are skipped. Limits: 80 UTF-16 code units per keyword and 4,000 keywords in total. The screenshot shows examples, not bundled platform lists.
 
 ### Demo settings
 
@@ -45,7 +55,7 @@ Enter `不用看` under **Keywords**, set **Delay** to **1.2 seconds**, enable *
 | --- | --- |
 | Keywords / Exceptions | One entry per line, case-insensitive substring matching. The only defaults are `测试词` and `example`. To allow `testing` while filtering `test`, put `testing` in Exceptions. Lookahead is brief; late continuations may still trigger a beep. |
 | Delay | Choose 0.8, 1.2, 1.6, 2.0 or 3.0 seconds. Shorter delays leave less time for recognition. **Late** counts beep windows estimated to have already started playing when detected. |
-| Beep / Mask captions | Independent switches. Turn off beeps for captions only. Playback is still buffered. Clear the keyword list to disable matching. |
+| Beep / Mask captions | Independent switches. Turn off beeps for captions only. Playback is still buffered. Disable all keywords to turn off matching. |
 | Delay video (beta) | Off by default. Attempts to delay the main video to match the audio. Uses extra memory and may not work with cross-origin players, protected content, fullscreen or background tabs. |
 
 ## Troubleshooting

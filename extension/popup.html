@@ -5,9 +5,10 @@
 <link rel="stylesheet" href="popup.css">
 <header><strong>AutoClean <b>Live</b></strong><small>本地处理 · LOCAL</small></header>
 <p id="status" role="status">正在检查状态…</p>
+<div class="row"><label for="words">消音词 · Keywords</label>
+  <button id="manage" disabled>管理 · Manage</button></div>
 <fieldset disabled>
-  <label for="words">消音词 · Keywords</label>
-  <textarea id="words" rows="4" spellcheck="false" maxlength="6000" placeholder="每行一个词 · One per line"></textarea>
+  <textarea id="words" rows="3" spellcheck="false" placeholder="每行一个词 · One per line"></textarea>
   <label for="allowed">放行短语 · Exceptions</label>
   <textarea id="allowed" rows="2" spellcheck="false" maxlength="6000"></textarea>
   <label class="row">回放延迟 · Delay <select id="delay">
@@ -19,5 +20,6 @@
 </fieldset>
 <button disabled id="action">开始 · Start</button>
 <footer>仅影响本机收听，不会修改直播源。<br>Local playback only. Recognition may miss words.</footer>
+<script src="word-list.js"></script>
 <script src="popup.js"></script>
 </html>

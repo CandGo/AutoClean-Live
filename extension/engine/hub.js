@@ -24,11 +24,17 @@ function fail() {
 async function start({tabId, documentId}) {
   channel = chrome.tabs.connect(tabId, {documentId, name: 'live'});
   channel.onDisconnect.addListener(stop);
-  channel.onMessage.addListener(m => { if (m.type === 'stop') stop(); });
+  channel.onMessage.addListener(m => {
+    if (m.type === 'stop') stop();
+    if (m.type === 'manage') chrome.runtime.openOptionsPage().catch(() => {});
+  });
   const settings = await chrome.storage.local.get(['words', 'allowed', 'delay', 'beep', 'mask', 'video']);
   const delay = Number(settings.delay);
   if (![0.8, 1.2, 1.6, 2, 3].includes(delay)) throw new Error('delay');
   const matcher = new Matcher(settings);
+  chrome.storage.local.onChanged.addListener(({words}) => {
+    if (words && words.newValue !== words.oldValue) matcher.setWords(words.newValue ?? '');
+  });
   status('正在加载本地模型 · Loading local model…');
   ort.env.wasm.wasmPaths = chrome.runtime.getURL('vendor/');
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 4) : 1;

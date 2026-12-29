@@ -12,4 +12,5 @@ textarea {display:block; width:100%; box-sizing:border-box; margin:6px 0 12px; r
 input {accent-color:#59e2bc; width:16px; height:16px; margin:0}
 button {background:#59e2bc; color:#0a2522; border:0; font:700 15px system-ui; padding:11px; border-radius:8px; width:100%; margin:8px 0; cursor:pointer}
 button:disabled {opacity:.5}
+#manage {width:auto; margin:0 0 0 auto; padding:4px 9px; font-size:12px; color:#59e2bc; background:#183634}
 button.stop {background:#ffb5a7}

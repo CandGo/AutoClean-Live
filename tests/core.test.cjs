@@ -34,6 +34,44 @@ test('case insensitive, repeated terms, Unicode offsets, blank dictionary', () =
   assert.equal(m.caption(40, true), '🌿········');
   assert.equal(make('').push([token('test', 4)], 4).length, 0);
 });
+test('live word edits preserve masks and do not retrigger previous speech', () => {
+  const m = make('one');
+  assert.equal(m.push([token('one', 5), token('two', 20)], 20).length, 1);
+  m.setWords('two');
+  assert.equal(m.push([], 21).length, 0);
+  assert.equal(m.caption(21, true), '···two');
+  assert.equal(m.push([token('one', 40), token('two', 50)], 50).length, 1);
+  assert.equal(m.caption(50, true), '···twoone···');
+  m.setWords('');
+  assert.equal(m.push([token('two', 65)], 65).length, 0);
+});
+const {reconcileWords, importWords, wordSettings} = vm.runInNewContext(read('word-list.js') +
+  '\n({reconcileWords, importWords, wordSettings})');
+test('popup migrates text, retaining disabled words and categories across restarts', () => {
+  const items = reconcileWords(' TEst \r\ntest\n示例\n', []);
+  assert.equal(items.length, 2);
+  items[0].enabled = false;
+  items[0].group = 'Test group';
+  const saved = wordSettings(items);
+  assert.equal(saved.words, '示例');
+  assert.equal(reconcileWords(saved.words, saved.keywordItems), items);
+  const cleared = reconcileWords('', items);
+  assert.equal(cleared.length, 1);
+  assert.equal(wordSettings(cleared).words, '');
+  const restored = reconcileWords('test', cleared);
+  assert.equal(restored[0].group, 'Test group');
+  assert.equal(wordSettings(restored).words, 'test');
+});
+test('local TXT import honors categories, ignores comments, duplicates and flagged groups', () => {
+  const items = [{word: 'Test', group: 'Disabled', enabled: false}];
+  const {added, skipped} = importWords(items, '\uFEFF# note\r\nfirst\n# ===== 购物 =====\n限时\n限时\nTEST\n' +
+    '# ===== ⚠ skip =====\nother\n# ===== More =====\nlast\n' + 'x'.repeat(81), 'Default');
+  assert.equal(skipped, 4);
+  assert.equal(added.map(x => x.group).join('/'), 'Default/购物/More');
+  assert.equal(wordSettings(items.concat(added)).words, 'first\n限时\nlast');
+  assert.equal(items.length, 1);
+  assert.throws(() => importWords(Array(4000).fill(items[0]), 'extra', 'Test'), /4000/);
+});
 test('filter bank is finite and stable across chunk boundaries', () => {
   const F = vm.runInNewContext(read('engine/mel-bank.js') + '\n' + read('engine/fbank.js') + '\nFbankExtractor');
   const signal = Float32Array.from({length: 16000}, (_, i) => Math.sin(2 * Math.PI * i / 32));
@@ -76,7 +114,7 @@ test('restricted manifest and no web endpoints in runtime code', () => {
   assert.deepEqual(manifest.permissions.sort(), ['activeTab', 'scripting', 'storage', 'tabCapture']);
   for (const name of ['key', 'host_permissions', 'web_accessible_resources', 'externally_connectable']) assert.ok(!(name in manifest));
   assert.match(manifest.content_security_policy.extension_pages, /connect-src 'self'/);
-  for (const file of ['popup.js', 'overlay.js', ...fs.readdirSync(path.join(__dirname, '../extension/engine')).map(f => 'engine/' + f)]) {
+  for (const file of ['popup.js', 'overlay.js', 'word-list.js', 'keywords.js', ...fs.readdirSync(path.join(__dirname, '../extension/engine')).map(f => 'engine/' + f)]) {
     assert.doesNotMatch(read(file), /https?:\/\/|\bWebSocket\b|\bMediaRecorder\b|\blocalStorage\b/);
     if (file.endsWith('.js')) new vm.Script(read(file));
   }

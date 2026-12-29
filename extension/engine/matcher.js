@@ -10,6 +10,11 @@ class Matcher {
     this.delay = Number(settings.delay);
     this.tokens = [];
   }
+  setWords(words) {
+    this.words = phrases(words);
+    // Keep caption history and in-flight masks, but don't retroactively beep old speech.
+    for (const token of this.tokens) token.beforeEdit = true;
+  }
   push(batch, now) {
     this.tokens.push(...batch.map(({text, frame}) => ({text, frame, masked: false})));
     if (this.tokens.length > 200) this.tokens.splice(0, this.tokens.length - 200);
@@ -24,7 +29,7 @@ class Matcher {
       for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) {
         const end = i + word.length;
         const span = offsets.slice(i, end);
-        if (span.every(t => t.masked)) continue;
+        if (span.at(-1).beforeEdit || span.every(t => t.masked)) continue;
         const first = span[0].frame, last = span.at(-1).frame;
         // If a longer exception is still possible, allow limited lookahead.
         const exempt = this.allowed.some(phrase => {

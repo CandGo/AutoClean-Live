@@ -1,0 +1,46 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark; --accent:#59e2bc; --line:#2a3b4b; --muted:#a9bfd1}
+body {margin:0; background:#0e1721; color:#f1f5f9; font:15px/1.5 system-ui,sans-serif}
+main {width:min(900px,92%); margin:28px auto}
+.row,header,nav {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+header {border-bottom:1px solid var(--line); padding-bottom:17px; justify-content:space-between}
+strong {font-size:22px; letter-spacing:-.8px}
+b,small {color:var(--accent)}
+small {font-size:12px; letter-spacing:.8px}
+.title {margin-top:22px}
+h1 {font-size:26px; margin:0 auto 0 0}
+h1 span {color:var(--muted); font-size:18px; font-weight:500; margin-left:5px}
+p,footer,.head {color:var(--muted); font-size:14px}
+#message {margin:5px 0 20px}
+input,button,textarea,select {font:inherit; color:inherit; background:#192837; border:1px solid #3a5064; border-radius:8px; padding:9px 13px; min-width:0}
+button,select,input[type=checkbox] {cursor:pointer}
+button {font-size:14px; font-weight:600}
+button:hover,button[aria-pressed=true] {border-color:var(--accent); color:var(--accent); background:#173634}
+button.primary {color:#082921; background:var(--accent); border-color:var(--accent)}
+button.primary:hover {background:#89f2d5}
+button:disabled {opacity:.5; cursor:default}
+#query {flex:1; min-width:200px}
+input::placeholder {color:#95acbe}
+nav {gap:8px; margin:16px 0}
+nav button {border-radius:22px; padding:6px 14px; font-weight:500; overflow-wrap:anywhere}
+.list {border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#131f2b}
+.head,.entry {padding:11px 18px; justify-content:space-between}
+.head {background:#1c2d3d}
+.head label,.entry label {display:flex; align-items:center; gap:14px; cursor:pointer}
+input[type=checkbox] {width:17px; height:17px; flex:none; margin:0; accent-color:var(--accent)}
+#rows {max-height:55vh; overflow:auto}
+.entry {border-top:1px solid var(--line); gap:8px; padding-block:10px}
+.entry label {flex:1; min-width:105px; font-size:16px; font-weight:550; overflow-wrap:anywhere}
+.entry label:has(input:not(:checked)) {color:var(--muted); text-decoration:line-through}
+.entry span {width:28%; color:var(--muted); font-size:14px; overflow-wrap:anywhere}
+.entry button,footer button {color:var(--accent); background:transparent; border-color:transparent; padding:4px 8px; font-weight:500}
+button.danger,#error,#message.error {color:#ffb5a7}
+button.danger:hover {background:#412730; border-color:#ffb5a7; color:#ffb5a7}
+#rows p {text-align:center; padding:22px}
+footer {margin-top:14px; justify-content:space-between}
+dialog {border:1px solid #3a5064; padding:24px; width:min(470px,94vw); background:#131f2b; color:inherit; border-radius:14px}
+dialog::backdrop {background:#070e18ba}
+h2 {margin:0 0 16px; font-size:21px}
+dialog input,textarea {display:block; width:100%; margin:6px 0 15px}
+dialog .row {justify-content:flex-end}
+@media (max-width:620px) {h1,.entry label {flex-basis:100%} .entry span {flex:1} .title {gap:8px} .head,.entry {padding:12px}}

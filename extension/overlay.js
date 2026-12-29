@@ -10,13 +10,20 @@
     const bar = document.createElement('div'), label = document.createElement('span');
     const caption = document.createElement('div'), stop = document.createElement('button');
     const base = 'position:absolute;color:white;background:#101923ed;border-radius:8px;font:14px/1.5 system-ui,sans-serif;';
-    bar.style.cssText = base + 'right:16px;top:16px;max-width:85vw;padding:8px 14px;pointer-events:auto';
+    bar.style.cssText = base + 'right:16px;top:16px;max-width:calc(100vw - 60px);padding:8px 14px;pointer-events:auto';
     caption.style.cssText = base + 'left:50%;bottom:12%;transform:translateX(-50%);width:max-content;max-width:82vw;overflow-wrap:anywhere;text-align:center;padding:5px 16px;font-size:clamp(18px,2.1vw,36px)';
     caption.hidden = true;
-    stop.style.cssText = 'margin-left:12px;cursor:pointer;background:#59e2bc;color:#0a2522;border:none;border-radius:5px;padding:4px 9px';
+    stop.style.cssText = 'margin-left:8px;cursor:pointer;background:#59e2bc;color:#0a2522;border:none;border-radius:5px;padding:4px 9px';
     stop.textContent = '停止 Stop';
     stop.onclick = () => port.postMessage({type: 'stop'});
-    bar.append(label, stop);
+    const manage = document.createElement('button');
+    manage.style.cssText = stop.style.cssText + ';background:#183634;color:#59e2bc';
+    manage.textContent = '词表 Words';
+    manage.onclick = event => { if (event.isTrusted) port.postMessage({type: 'manage'}); };
+    const controls = document.createElement('span');
+    controls.style.whiteSpace = 'nowrap';
+    controls.append(manage, stop);
+    bar.append(label, controls);
     shadow.append(bar, caption);
     document.documentElement.append(host);
     let cancelVideo, running = false;
@@ -37,7 +44,7 @@
     });
     port.onDisconnect.addListener(() => {
       if (running) { cleanup(); return; }
-      stop.hidden = true;
+      manage.hidden = stop.hidden = true;
       if (!label.textContent || label.textContent.includes('Loading')) label.textContent = '已停止 · Stopped';
       setTimeout(cleanup, 6000);
     });
